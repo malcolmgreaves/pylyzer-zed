@@ -1,0 +1,22 @@
+# See https://pre-commit.com for more information
+# See https://pre-commit.com/hooks.html for more hooks
+repos:
+- repo: local
+  hooks:
+  - id: fmt
+    name: Rust code Formatting
+    description: Format files with cargo fmt.
+    entry: cargo fmt
+    language: system
+    types: [rust]
+    args: [--]
+
+  - id: cargo-check-default
+    name: cargo check (default)
+    description: Check the package for errors with default features.
+    entry: cargo check
+    language: system
+    types: [rust]
+    pass_filenames: false
+    args: [--workspace, --all-targets]
+
